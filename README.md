@@ -29,3 +29,6 @@ Descrito al principio de `app/relay.py`.
 pip install -r requirements.txt pytest
 python -m pytest -q tests
 ```
+
+## Créditos
+Tipografía [Manrope](https://fonts.google.com/specimen/Manrope) (SIL OFL 1.1), incluida en `web/static/`.

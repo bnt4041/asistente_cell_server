@@ -11,7 +11,7 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 router = APIRouter()
 
 PAGES = {  # ruta -> (fichero, título, script)
-    "/": ("home", "Tu PC en la pantalla de tu móvil", "home"),
+    "/": ("home", "Tu PC, en tu bolsillo", "home"),
     "/descargas": ("descargas", "Descargas", "descargas"),
     "/acceso": ("acceso", "Acceder", "acceso"),
     "/cuenta": ("cuenta", "Mi cuenta", "cuenta"),
@@ -34,14 +34,24 @@ def vars_() -> dict:
     }
 
 
+def static_version() -> str:
+    """Versión de los estáticos (mtime más reciente): cambia al desplegar y evita el CSS/JS en caché."""
+    try:
+        return str(int(max(f.stat().st_mtime for f in (WEB / "static").iterdir())))
+    except (OSError, ValueError):
+        return "0"
+
+
 def render(route: str) -> str:
     name, title, script = PAGES[route]
     body = (WEB / "pages" / f"{name}.html").read_text(encoding="utf-8")
     layout = (WEB / "layout.html").read_text(encoding="utf-8")
-    scripts = '<script src="/static/site.js" defer></script>'
+    v = static_version()
+    scripts = f'<script src="/static/site.js?v={v}" defer></script>'
     if script:
-        scripts += f'<script src="/static/{script}.js" defer></script>'
+        scripts += f'<script src="/static/{script}.js?v={v}" defer></script>'
     robots = '<meta name="robots" content="noindex">' if route in NOINDEX else ""
+    layout = layout.replace("/static/app.css", f"/static/app.css?v={v}")
     out = layout.replace("{{TITLE}}", html.escape(title)).replace("{{ROBOTS}}", robots) \
                 .replace("{{SCRIPTS}}", scripts).replace("{{BODY}}", body)
     for k, v in vars_().items():

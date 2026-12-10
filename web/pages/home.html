@@ -1,29 +1,63 @@
-<section class="hero"><div class="wrap">
-  <h1>Tu PC, en la pantalla<br>de tu <em>móvil</em></h1>
-  <p class="lead">Convierte un Android en un panel siempre encendido: avisos de Claude, calendario, rendimiento, atajos y widgets. Y con Dash funciona también fuera de casa, sin abrir puertos en tu router.</p>
-  <div class="cta"><a class="btn" href="/descargas">Descargar</a><a class="btn ghost" href="/acceso">Crear mi clave</a></div>
+<section class="hero"><div class="wrap hero-grid">
+  <div class="hero-copy">
+    <h1>Tu PC,<br>en tu bolsillo.</h1>
+    <p class="lead">Dash conecta el asistente de tu PC con un móvil Android por HTTPS. Recibes los avisos de Claude, lanzas atajos y ves cómo va el equipo aunque no estés en casa, sin abrir puertos en el router.</p>
+    <div class="cta"><a class="btn" href="/descargas">Descargar</a><a class="btn ghost" href="/acceso">Crear mi clave</a></div>
+    <p class="muted small-t hero-note">Gratis y de código abierto. Funciona con Windows y Android.</p>
+  </div>
+
+  <div class="phone" aria-hidden="true">
+    <div class="screen">
+      <div class="sbar"><span>9:41</span><span class="via">por Dash</span></div>
+      <div class="pgrid">
+        <div class="t t-notice">
+          <span class="dot"></span>
+          <b>Claude pide permiso</b>
+          <span class="sub">Ejecutar <code>npm test</code> en api/</span>
+          <div class="btns"><i>Rechazar</i><i class="ok">Aceptar</i></div>
+        </div>
+        <div class="t t-gauge">
+          <svg viewBox="0 0 42 42" class="ring"><circle cx="21" cy="21" r="15.9" pathLength="100" class="trk"/><circle cx="21" cy="21" r="15.9" pathLength="100" class="val"/></svg>
+          <b>23%</b><span class="sub">CPU</span>
+        </div>
+        <div class="t t-meet"><span class="sub">Siguiente reunión</span><b>10:30</b><span class="sub">Revisión semanal</span></div>
+        <div class="t s s1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Chrome</span></div>
+        <div class="t s s2"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Terminal</span></div>
+        <div class="t s s3"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>Micro</span></div>
+        <div class="t s s4"><svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Agenda</span></div>
+      </div>
+    </div>
+  </div>
 </div></section>
 
-<section class="block alt" id="como"><div class="wrap">
-  <h2>Cómo funciona</h2>
-  <div class="diagram" role="img" aria-label="El móvil y el PC se conectan a Dash por HTTPS">
-    <div class="node">📱 Móvil</div><span class="arrow">⇄ HTTPS</span><div class="node mid">Dash</div><span class="arrow">⇄ HTTPS</span><div class="node">🖥️ Tu PC</div>
-  </div>
-  <p class="muted narrow">Tu PC se conecta <strong>hacia fuera</strong> a Dash y el móvil entra por el mismo punto. Dash empareja las dos conexiones y reenvía los mensajes: no abre nada en tu red y nunca expone el panel del asistente.</p>
-  <div class="grid">
-    <div class="card step"><div class="num">1</div><div><h3>Instala el asistente</h3><p>Descarga el programa para Windows y la app para Android desde <a href="/descargas">Descargas</a>.</p></div></div>
-    <div class="card step"><div class="num">2</div><div><h3>Crea tu clave</h3><p>Accede con GitHub o Google y genera una clave desde <a href="/cuenta">tu cuenta</a>.</p></div></div>
-    <div class="card step"><div class="num">3</div><div><h3>Vincula</h3><p>En el panel del PC activa <em>Puente</em>, pega la dirección y la clave, y escanea el QR con el móvil.</p></div></div>
+<section class="block" id="como"><div class="wrap">
+  <div class="split">
+    <div><h2>Cómo se conecta</h2>
+    <p class="muted">Tu PC se conecta hacia fuera a Dash y el móvil entra por el mismo punto. Dash empareja las dos conexiones y reenvía los mensajes. Nada en tu red queda expuesto.</p></div>
+    <ol class="steps">
+      <li><b>Instala el asistente</b><span>Descarga el programa para Windows y la app para Android desde <a href="/descargas">Descargas</a>.</span></li>
+      <li><b>Crea una clave</b><span>Accede con GitHub o Google y genera la clave de tu PC en <a href="/cuenta">Mi cuenta</a>.</span></li>
+      <li><b>Vincula el móvil</b><span>En el panel del PC activa el puente con la dirección <code>{{DOMAIN}}</code> y tu clave, y escanea el QR con el móvil.</span></li>
+    </ol>
   </div>
 </div></section>
 
-<section class="block"><div class="wrap">
-  <h2>Qué te da</h2>
-  <div class="grid">
-    <div class="card"><h3>Avisos que te encuentran</h3><p>Claude terminó una tarea o necesita un permiso: lo ves en el móvil, con botones para responder.</p></div>
-    <div class="card"><h3>Tu launcher</h3><p>Rejilla con páginas, atajos que abren apps, webs, teclas o comandos del PC, y widgets de rendimiento.</p></div>
-    <div class="card"><h3>Control de uso</h3><p>Ves cuántos datos has movido cada día y puedes revocar una clave al instante si pierdes un dispositivo.</p></div>
-    <div class="card"><h3>Código abierto</h3><p>El asistente y la app se publican en GitHub. Puedes auditarlos o montar tu propio puente.</p></div>
-  </div>
-  <div class="notice ok"><strong>Privacidad por diseño.</strong> Dash no guarda el contenido que reenvía, no registra direcciones IP y no pide tu correo. <a href="/privacidad">Lee los detalles</a>, incluido lo que sí pasa por el servidor.</div>
+<section class="block rule"><div class="wrap">
+  <h2>Qué puedes hacer</h2>
+  <dl class="feat">
+    <div><dt>Responder a Claude</dt><dd>Te avisa cuando termina una tarea o necesita un permiso, y puedes aceptarlo o rechazarlo desde el móvil.</dd></div>
+    <div><dt>Lanzar atajos del PC</dt><dd>Abre programas y webs, pulsa combinaciones de teclas o ejecuta comandos con un toque. El móvil solo envía el nombre del atajo; lo que se ejecuta lo decide tu PC.</dd></div>
+    <div><dt>Vigilar el equipo</dt><dd>CPU, memoria, disco, red y el consumo de tus modelos de IA, en una rejilla que diseñas tú.</dd></div>
+    <div><dt>Reuniones y chats</dt><dd>Próxima reunión, correos sin leer y mensajes de Teams, con botones para silenciar o colgar.</dd></div>
+    <div><dt>Controlar tu uso</dt><dd>Ves cuántos datos mueves cada día, revocas una clave al instante y eliminas tu cuenta cuando quieras.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <h2>Dash reenvía.<br>No guarda.</h2>
+  <ul class="facts">
+    <li>El contenido que pasa entre tu PC y tu móvil no se almacena ni se analiza.</li>
+    <li>La aplicación no registra direcciones IP y no pide tu correo.</li>
+    <li>El tráfico se descifra en el servidor para reenviarlo. Lo explicamos en la <a href="/privacidad">política de privacidad</a>, con lo que sí y lo que no.</li>
+  </ul>
 </div></section>
