@@ -81,6 +81,15 @@ def reject_code(why: str) -> int:
     return 4401 if why == "clave" else 4429
 
 
+async def deny(ws, code: int):
+    """Rechaza con un código de cierre WebSocket (el cliente lo ve; con un cierre previo al accept solo vería un 403)."""
+    try:
+        await ws.accept()
+        await ws.close(code=code)
+    except Exception:
+        pass
+
+
 async def safe_close(ws, code=1000):
     try:
         await ws.close(code=code)
@@ -125,11 +134,11 @@ async def health():
 async def pc_control(ws: WebSocket):
     cred, why = check(ws.headers, ws.client)
     if not cred:
-        await ws.close(code=reject_code(why))
+        await deny(ws, reject_code(why))
         return
     k = cred["id"]
     if k in pcs:
-        await ws.close(code=4409)
+        await deny(ws, 4409)
         return
     await ws.accept()
     pc = pcs[k] = PC(ws, cred)
@@ -154,12 +163,12 @@ async def pc_control(ws: WebSocket):
 async def pc_session(ws: WebSocket, sid: str):
     cred, why = check(ws.headers, ws.client)
     if not cred:
-        await ws.close(code=reject_code(why))
+        await deny(ws, reject_code(why))
         return
     pc = pcs.get(cred["id"])
     fut = pc.pending.get(sid) if pc else None
     if not fut or fut.done():
-        await ws.close(code=4404)
+        await deny(ws, 4404)
         return
     await ws.accept()
     done = asyncio.Event()
@@ -198,14 +207,14 @@ async def pump(src, dst, cred_id: str):
 async def phone_ws(ws: WebSocket):
     cred, why = check(ws.headers, ws.client)
     if not cred:
-        await ws.close(code=reject_code(why))
+        await deny(ws, reject_code(why))
         return
     pc = pcs.get(cred["id"])
     if not pc:
-        await ws.close(code=4503)
+        await deny(ws, 4503)
         return
     if pc.n_ws >= MAX_WS_PER_KEY:
-        await ws.close(code=4429)
+        await deny(ws, 4429)
         return
     await ws.accept()
     pc.n_ws += 1
