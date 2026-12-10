@@ -48,6 +48,8 @@ def render(route: str) -> str:
     layout = (WEB / "layout.html").read_text(encoding="utf-8")
     v = static_version()
     scripts = f'<script src="/static/site.js?v={v}" defer></script>'
+    if route == "/cuenta":
+        scripts += f'<script src="/static/qrcode.js?v={v}" defer></script>'
     if script:
         scripts += f'<script src="/static/{script}.js?v={v}" defer></script>'
     robots = '<meta name="robots" content="noindex">' if route in NOINDEX else ""

@@ -40,7 +40,12 @@ $('#newform').addEventListener('submit', async (ev) => {
   ev.preventDefault(); show('#cerr');
   try {
     const r = await api('/api/me/credentials', 'POST', { name: $('#newname').value.trim() });
-    $('#keyval').textContent = r.key; $('#newkey').classList.remove('hidden'); $('#newname').value = ''; load();
+    $('#keyval').textContent = r.key;
+    try {
+      const qr = qrcode(0, 'M');
+      qr.addData('asistente://bridge?bridge=' + encodeURIComponent(location.origin) + '&bk=' + encodeURIComponent(r.key));
+      qr.make(); $('#keyqr').src = qr.createDataURL(5, 8);
+    } catch (_) { $('#keyqr').classList.add('hidden'); } $('#newkey').classList.remove('hidden'); $('#newname').value = ''; load();
   } catch (e) { show('#cerr', e.message); }
 });
 $('#copy').addEventListener('click', async () => {

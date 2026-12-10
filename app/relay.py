@@ -192,7 +192,7 @@ async def pump(src, dst, cred_id: str):
         while True:
             m = await src.receive()
             if m["type"] == "websocket.disconnect":
-                return
+                return m.get("code", 1000)       # el código de cierre se propaga al otro extremo
             if m.get("text") is not None:
                 usage.add(cred_id, bytes=len(m["text"].encode()))
                 await dst.send_text(m["text"])
@@ -200,7 +200,7 @@ async def pump(src, dst, cred_id: str):
                 usage.add(cred_id, bytes=len(m["bytes"]))
                 await dst.send_bytes(m["bytes"])
     except Exception:
-        return
+        return 1000
 
 
 @router.websocket("/ws")
@@ -234,12 +234,18 @@ async def phone_ws(ws: WebSocket):
         usage.add(cred["id"], ws=1)
         a = asyncio.create_task(pump(ws, pcws, cred["id"]))
         b = asyncio.create_task(pump(pcws, ws, cred["id"]))
-        await asyncio.wait({a, b}, return_when=asyncio.FIRST_COMPLETED)
+        finished, _ = await asyncio.wait({a, b}, return_when=asyncio.FIRST_COMPLETED)
+        code = 1000
+        for t in finished:
+            if not t.cancelled() and isinstance(t.result(), int):
+                code = t.result()
+        if not (code == 1000 or 4000 <= code <= 4999):
+            code = 1000
         for t in (a, b):
             t.cancel()
-        await safe_close(pcws)
+        await safe_close(pcws, code if finished == {a} else 1000)    # el móvil cerró -> el PC recibe su código
         done.set()
-        await safe_close(ws)
+        await safe_close(ws, code if finished == {b} else 1000)      # el PC cerró (p. ej. 4401) -> el móvil lo recibe
     finally:
         pc.n_ws -= 1
         pc.sockets.discard(ws)
