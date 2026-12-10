@@ -1,0 +1,30 @@
+<div class="wrap page">
+  <h1>Descargas</h1>
+  <p class="muted narrow">Los ficheros se descargan directamente de GitHub Releases. Comprueba siempre la huella SHA-256 antes de instalar.</p>
+  <div id="dl-none" class="notice hidden">Aún no hay versiones publicadas. Vuelve pronto.</div>
+  <div class="dl-grid">
+    <article class="card" id="card-desktop">
+      <h3>🖥️ Asistente para Windows</h3>
+      <p class="muted">Servidor del PC con icono en la bandeja, panel de control y conector del puente.</p>
+      <dl class="meta"></dl>
+      <a class="btn" id="btn-desktop" href="/get/desktop" aria-disabled="true">Descargar</a>
+    </article>
+    <article class="card" id="card-apk">
+      <h3>📱 App para Android</h3>
+      <p class="muted">Launcher y panel del móvil. Se instala fuera de Google Play (APK).</p>
+      <dl class="meta"></dl>
+      <a class="btn" id="btn-apk" href="/get/apk" aria-disabled="true">Descargar</a>
+    </article>
+  </div>
+  <div class="prose narrow">
+    <h2>Instalar la app en Android</h2>
+    <ul>
+      <li>Abre el APK en el móvil y permite «instalar apps desconocidas» para tu navegador cuando Android lo pida.</li>
+      <li>Es posible que Play Protect avise de que la app no viene de Google Play: es normal en una instalación manual.</li>
+      <li>Las actualizaciones posteriores se hacen desde la propia app, que las descarga del PC.</li>
+    </ul>
+    <div class="notice"><strong>Verifica lo que instalas.</strong> Este software puede ejecutar atajos y comandos en tu PC. Descárgalo solo desde esta página o desde el repositorio oficial y revisa el <a href="/aviso-legal">aviso legal</a>.</div>
+    <h2>Comprobar la huella (Windows)</h2>
+    <p><code>Get-FileHash .\fichero -Algorithm SHA256</code> y compara con la que aparece arriba.</p>
+  </div>
+</div>

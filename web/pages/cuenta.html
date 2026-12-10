@@ -1,0 +1,42 @@
+<div class="wrap page">
+  <div id="loading" class="muted">Cargando…</div>
+  <div id="app" class="hidden">
+    <div class="row spread" style="margin-bottom:24px">
+      <div class="row"><img id="avatar" class="avatar" alt="" width="48" height="48" referrerpolicy="no-referrer"><div><h1 id="uname" style="font-size:1.6rem;margin:0"></h1><span id="provs" class="muted small-t"></span></div></div>
+      <div class="row"><a id="admin-link" class="btn ghost small hidden" href="/admin">Administración</a><button id="logout" class="btn ghost small" type="button">Cerrar sesión</button></div>
+    </div>
+
+    <div class="grid">
+      <section class="card" style="grid-column:1/-1">
+        <h2>Uso de hoy</h2>
+        <div class="bar-track" role="progressbar" id="qbar" aria-label="Uso diario"><div class="bar-fill" id="qfill"></div></div>
+        <p class="muted small-t" id="qtext" style="margin-top:8px"></p>
+        <h3 style="margin-top:18px">Últimos 30 días</h3>
+        <div class="hist" id="hist" aria-hidden="true"></div>
+        <p class="muted small-t" id="histtext"></p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px">
+      <h2>Claves de PC</h2>
+      <p class="muted">Cada clave conecta un PC y los móviles que vincules con él. Tú decides cuántas; puedes revocarlas en cualquier momento (la conexión se corta al instante). Máximo {{MAX_CREDENTIALS}}.</p>
+      <div id="newkey" class="hidden notice ok">
+        <strong>Copia tu clave ahora.</strong> Por seguridad solo guardamos su huella y no podrás volver a verla.
+        <div class="keybox" style="margin-top:8px"><code id="keyval"></code><button id="copy" class="btn small ghost" type="button">Copiar</button></div>
+        <p class="muted small-t" style="margin:8px 0 0">En el panel del PC: <em>Puente (VPS)</em> → dirección <code>{{BASE_URL}}</code> y esta clave.</p>
+      </div>
+      <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Creada</th><th>Último uso</th><th>Estado</th><th></th></tr></thead><tbody id="creds"></tbody></table></div>
+      <form id="newform" class="row" style="margin-top:14px">
+        <input type="text" id="newname" maxlength="40" placeholder="Nombre (p. ej. PC de casa)" required aria-label="Nombre de la clave">
+        <button class="btn small" type="submit">Crear clave</button>
+      </form>
+      <p id="cerr" class="err hidden" role="alert"></p>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h2>Tu cuenta y tus datos</h2>
+      <p class="muted">Puedes eliminar tu cuenta cuando quieras: se borran tu identidad, tus claves y tu historial de uso. No se puede deshacer.</p>
+      <button id="del" class="btn danger small" type="button">Eliminar mi cuenta</button>
+    </section>
+  </div>
+</div>

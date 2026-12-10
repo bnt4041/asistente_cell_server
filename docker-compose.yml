@@ -1,0 +1,21 @@
+services:
+  puente:
+    build: .
+    env_file: .env
+    container_name: dash-puente
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+    networks:
+      - traefik_proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik_proxy"
+      - "traefik.http.routers.dash.rule=Host(`dash.pirueta.online`)"
+      - "traefik.http.routers.dash.entrypoints=websecure"
+      - "traefik.http.routers.dash.tls.certresolver=letsencrypt"
+      - "traefik.http.services.dash.loadbalancer.server.port=8080"
+
+networks:
+  traefik_proxy:
+    external: true
