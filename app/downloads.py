@@ -97,9 +97,9 @@ async def downloads():
 
 @router.get("/get/{kind}")
 async def get(kind: str):
-    if kind not in ("desktop", "apk"):
+    if kind not in ("desktop", "apk", "portable"):
         raise HTTPException(404)
-    i = await info(kind)
+    i = local(kind) if kind == "portable" else await info(kind)
     repo = config.REPO_APK if kind == "apk" else config.REPO_DESKTOP
     if not i or not (i.get("path") or i["url"].startswith(f"https://github.com/{repo}/")):
         raise HTTPException(404, "Descarga no disponible")
