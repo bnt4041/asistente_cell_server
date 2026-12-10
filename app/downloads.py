@@ -1,10 +1,14 @@
-"""Descargas desde GitHub Releases (último release de cada repo), con caché de 10 min.
-La web solo enlaza a GitHub; no aloja los binarios."""
+"""Descargas: último release de GitHub (caché de 10 min) y, si no hay, los ficheros alojados en data/files
+(con manifest.json: {"desktop": {"file": ..., "version": ...}, "apk": {...}})."""
+import hashlib
+import json
 import time
+from datetime import datetime, timezone
+from pathlib import Path
 
 import httpx
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse
 
 from . import config, db, usage
 
@@ -51,9 +55,34 @@ def pick(release: dict | None, kind: str) -> dict | None:
             "release_url": release.get("html_url", ""), "url": a["browser_download_url"]}
 
 
+FILES = Path(config.DATA_DIR) / "files" if hasattr(config, "DATA_DIR") else Path("/data/files")
+_sha: dict[tuple[str, float], str] = {}
+
+
+def local(kind: str) -> dict | None:
+    try:
+        m = json.loads((FILES / "manifest.json").read_text())[kind]
+        f = (FILES / m["file"]).resolve()
+        if f.parent != FILES.resolve() or not f.is_file():
+            return None
+        st = f.stat()
+        key = (f.name, st.st_mtime)
+        if key not in _sha:
+            h = hashlib.sha256()
+            with f.open("rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(chunk)
+            _sha[key] = h.hexdigest()
+        return {"name": f.name, "size": st.st_size, "sha256": _sha[key], "version": m.get("version", ""),
+                "published": datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat(),
+                "release_url": "", "url": "", "path": str(f)}
+    except Exception:
+        return None
+
+
 async def info(kind: str) -> dict | None:
     repo = config.REPO_APK if kind == "apk" else config.REPO_DESKTOP
-    return pick(await latest(repo), kind)
+    return pick(await latest(repo), kind) or local(kind)
 
 
 @router.get("/api/downloads")
@@ -61,7 +90,7 @@ async def downloads():
     out = {}
     for kind in ("desktop", "apk"):
         i = await info(kind)
-        out[kind] = {k: v for k, v in i.items() if k != "url"} if i else None
+        out[kind] = {k: v for k, v in i.items() if k not in ("url", "path")} if i else None
     out["configured"] = bool(config.REPO_DESKTOP or config.REPO_APK)
     return out
 
@@ -72,8 +101,10 @@ async def get(kind: str):
         raise HTTPException(404)
     i = await info(kind)
     repo = config.REPO_APK if kind == "apk" else config.REPO_DESKTOP
-    if not i or not i["url"].startswith(f"https://github.com/{repo}/"):
+    if not i or not (i.get("path") or i["url"].startswith(f"https://github.com/{repo}/")):
         raise HTTPException(404, "Descarga no disponible")
     db.x("INSERT INTO downloads(kind,day,count) VALUES(?,?,1) "
          "ON CONFLICT(kind,day) DO UPDATE SET count=count+1", (kind, usage.today()))
+    if i.get("path"):
+        return FileResponse(i["path"], filename=i["name"])
     return RedirectResponse(i["url"], status_code=302)
