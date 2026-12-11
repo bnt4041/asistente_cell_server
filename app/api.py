@@ -60,14 +60,13 @@ async def new_credential(body: NewCred, u=Depends(current_user)):
 
 
 
-@router.post("/me/credentials/{cid}/pairing", dependencies=[Depends(csrf)])
-async def credential_pairing(cid: str, u=Depends(current_user)):
-    """Datos de vinculación que registró el PC con esta clave (para el QR). 404 si aún no se ha conectado."""
-    r = db.one("SELECT pc_token,pc_name,pc_id,pc_port FROM credentials "
-               "WHERE id=? AND user_id=? AND revoked_at IS NULL", (cid, u["id"]))
-    if not r or not r["pc_token"]:
-        raise HTTPException(404, "El PC aún no se ha conectado con esta clave")
-    return {"token": r["pc_token"], "name": r["pc_name"] or "", "id": r["pc_id"] or "", "port": int(r["pc_port"] or 8765)}
+@router.post("/me/credentials/{cid}/reveal", dependencies=[Depends(csrf)])
+async def reveal_credential(cid: str, u=Depends(current_user)):
+    """Vuelve a mostrar la clave (y con ella el QR de configuración). 404 en claves antiguas, anteriores al cifrado."""
+    key = creds.reveal(cid, u["id"])
+    if not key:
+        raise HTTPException(404, "Esta clave es anterior y no se puede volver a mostrar: crea otra")
+    return {"key": key}
 
 
 @router.delete("/me/credentials/{cid}", dependencies=[Depends(csrf)])

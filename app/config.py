@@ -16,6 +16,7 @@ def env_int(name: str, default: int) -> int:
 BASE_URL = env("BASE_URL", "https://dash.pirueta.online").rstrip("/")
 DATA_DIR = Path(env("DATA_DIR", "/data"))
 DB_PATH = DATA_DIR / "dash.db"
+SECRET_FILE = DATA_DIR / "secret.key"       # clave de cifrado de las claves de las cuentas (se crea sola)
 KEYS_FILE = DATA_DIR / "keys.txt"          # claves autónomas (modo fase 0), una por línea
 
 GITHUB_CLIENT_ID = env("GITHUB_CLIENT_ID")

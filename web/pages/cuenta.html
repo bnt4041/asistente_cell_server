@@ -21,13 +21,13 @@
       <h2>Claves de PC</h2>
       <p class="muted">Cada clave conecta un PC y los móviles que vincules con él. Tú decides cuántas; puedes revocarlas en cualquier momento (la conexión se corta al instante). Máximo {{MAX_CREDENTIALS}}.</p>
       <div id="newkey" class="hidden notice ok">
-        <strong>Copia tu clave ahora.</strong> Por seguridad solo guardamos su huella y no podrás volver a verla.
+        <strong>Tu clave.</strong> Es el token de tu PC y del móvil. Puedes volver a verla con «Clave y QR».
         <div class="keybox" style="margin-top:8px"><code id="keyval"></code><button id="copy" class="btn small ghost" type="button">Copiar</button></div>
         <div style="display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap">
           <img id="keyqr" alt="QR de configuración del puente para la app Android" width="180" height="180" style="background:#fff;padding:8px;border-radius:10px">
-          <p class="muted small-t" style="margin:0;max-width:34ch"><span id="qrnote"></span><br>Escanéalo desde la app (<em>Ajustes → Escanear QR</em>). Contiene la clave y el token: no lo compartas.</p>
+          <p class="muted small-t" style="margin:0;max-width:34ch">Escanéalo desde la app (<em>Ajustes → Escanear QR</em>): configura el puente y el token de una vez, sin necesitar la misma red que el PC. Contiene la clave: no lo compartas.</p>
         </div>
-        <p class="muted small-t" style="margin:8px 0 0">En el panel del PC: <em>Puente (VPS)</em> → dirección <code>{{BASE_URL}}</code> y esta clave.</p>
+        <p class="muted small-t" style="margin:8px 0 0">En Windows, el asistente te pide la clave la primera vez; también en su panel, tarjeta <em>Puente por internet</em> (dirección <code>{{BASE_URL}}</code>).</p>
       </div>
       <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Creada</th><th>Último uso</th><th>Estado</th><th></th></tr></thead><tbody id="creds"></tbody></table></div>
       <form id="newform" class="row" style="margin-top:14px">

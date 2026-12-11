@@ -58,7 +58,7 @@ def init(path: Path) -> None:
     _conn.execute("PRAGMA journal_mode=WAL")
     _conn.execute("PRAGMA foreign_keys=ON")
     _conn.executescript(SCHEMA)
-    for col in ("pc_token", "pc_name", "pc_id", "pc_port"):       # datos de vinculación que registra el PC
+    for col in ("key_enc",):       # datos de vinculación que registra el PC
         try:
             _conn.execute(f"ALTER TABLE credentials ADD COLUMN {col} TEXT")
         except Exception:

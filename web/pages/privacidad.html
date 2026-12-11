@@ -11,7 +11,7 @@
   <h2>3. Datos que tratamos</h2>
   <table><thead><tr><th>Dato</th><th>Para qué</th><th>Base jurídica</th><th>Conservación</th></tr></thead><tbody>
     <tr><td>Identificador de tu cuenta de GitHub o Google, nombre público y URL del avatar</td><td>Identificarte y mostrarte tu cuenta</td><td>Ejecución del servicio que solicitas (art. 6.1.b RGPD)</td><td>Hasta que elimines tu cuenta</td></tr>
-    <tr><td>Huella (hash) de tus claves, nombre que les pones, fecha de creación y de último uso</td><td>Autenticar tu PC y tu móvil; permitir revocarlas</td><td>Ejecución del servicio (6.1.b)</td><td>Hasta que elimines la clave o la cuenta</td></tr>
+    <tr><td>Tus claves (guardadas cifradas, más su huella hash), nombre que les pones, fecha de creación y de último uso</td><td>Autenticar tu PC y tu móvil; permitir revocarlas</td><td>Ejecución del servicio (6.1.b)</td><td>Hasta que elimines la clave o la cuenta</td></tr>
     <tr><td>Contadores de uso por clave y día: bytes reenviados, número de sesiones, de peticiones y segundos conectado</td><td>Aplicar el límite diario, evitar abusos y mostrarte tu consumo</td><td>Ejecución del servicio e interés legítimo en la seguridad (6.1.b y 6.1.f)</td><td>Hasta que elimines la cuenta</td></tr>
     <tr><td>Contador anónimo diario de descargas (PC / APK)</td><td>Estadística agregada</td><td>Interés legítimo (6.1.f)</td><td>Indefinida, sin datos personales</td></tr>
     <tr><td>Cookie de sesión (<code>dash_session</code>) y cookie temporal de inicio de sesión</td><td>Mantener tu sesión y proteger el acceso</td><td>Estrictamente necesarias (art. 22.2 LSSI)</td><td>Sesión: 30 días; inicio de sesión: 10 minutos</td></tr>
@@ -38,7 +38,7 @@
   <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {{CONTACT_EMAIL}}. Además, desde <a href="/cuenta">Mi cuenta</a> puedes <strong>eliminar tu cuenta</strong> en cualquier momento: se borran tu identidad, tus claves, tus sesiones y tu historial de uso. Si crees que tus derechos no se han atendido, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
 
   <h2>7. Seguridad</h2>
-  <p>Las claves se guardan solo como huella SHA-256 y se muestran una única vez al crearlas. Las sesiones usan cookies <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code>; el acceso usa OAuth 2.0 con PKCE. Nadie puede garantizar una seguridad absoluta: si detectas un problema, escríbenos a {{CONTACT_EMAIL}}.</p>
+  <p>Las claves se guardan cifradas (AES) en el servidor, con una huella SHA-256 para autenticar, y solo tú puedes volver a verlas desde tu cuenta. Las sesiones usan cookies <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code>; el acceso usa OAuth 2.0 con PKCE. Nadie puede garantizar una seguridad absoluta: si detectas un problema, escríbenos a {{CONTACT_EMAIL}}.</p>
 
   <h2>8. Menores</h2>
   <p>El servicio no está dirigido a menores de 14 años. Si crees que un menor ha creado una cuenta, contáctanos y la eliminaremos.</p>

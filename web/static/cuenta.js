@@ -21,7 +21,7 @@ async function load() {
     tb.append(el('tr', {},
       el('td', {}, c.name), el('td', {}, fmtDate(c.created_at)), el('td', {}, fmtDate(c.last_seen)),
       el('td', {}, el('span', { class: 'pill ' + (c.online ? 'ok' : '') }, c.online ? 'PC conectado' : 'Desconectado')),
-      el('td', {}, el('button', { class: 'btn ghost small', type: 'button', onclick: () => revoke(c) }, 'Revocar'))));
+      el('td', {}, el('button', { class: 'btn ghost small', type: 'button', onclick: () => reveal(c) }, 'Clave y QR'), ' ', el('button', { class: 'btn ghost small', type: 'button', onclick: () => revoke(c) }, 'Revocar'))));
   }
   $('#newform button').disabled = me.credentials.length >= me.max_credentials;
 
@@ -36,33 +36,25 @@ async function revoke(c) {
   if (!confirm(`¿Revocar «${c.name}»? Dejará de funcionar y se cortará su conexión ahora mismo.`)) return;
   try { await api('/api/me/credentials/' + encodeURIComponent(c.id), 'DELETE'); show('#cerr'); load(); } catch (e) { show('#cerr', e.message); }
 }
-// QR de configuración: puente + clave y, en cuanto el PC se conecta con ella, también su token.
-function drawQr(key, pc) {
+// QR de configuración: puente + clave (la clave es también el token del PC, así que no hace falta nada más).
+function drawQr(key) {
+  $('#keyval').textContent = key; $('#newkey').classList.remove('hidden'); $('#copy').textContent = 'Copiar';
   try {
-    let q = 'bridge=' + encodeURIComponent(location.origin) + '&bk=' + encodeURIComponent(key);
-    if (pc) q += '&token=' + encodeURIComponent(pc.token) + '&port=' + pc.port
-      + (pc.name ? '&name=' + encodeURIComponent(pc.name) : '') + (pc.id ? '&id=' + encodeURIComponent(pc.id) : '');
-    const qr = qrcode(0, 'M'); qr.addData('asistente://bridge?' + q); qr.make();
-    $('#keyqr').src = qr.createDataURL(4, 8);
+    const qr = qrcode(0, 'M');
+    qr.addData('asistente://bridge?bridge=' + encodeURIComponent(location.origin) + '&bk=' + encodeURIComponent(key));
+    qr.make(); $('#keyqr').src = qr.createDataURL(4, 8); $('#keyqr').classList.remove('hidden');
   } catch (_) { $('#keyqr').classList.add('hidden'); }
-  $('#qrnote').textContent = pc
-    ? 'QR completo: lleva el puente, la clave y el token de «' + (pc.name || 'tu PC') + '». Escanéalo en la app y listo.'
-    : 'QR provisional (sin token). Pega la clave en el panel del PC: en cuanto se conecte, este QR se completa solo.';
+  $('#newkey').scrollIntoView({ block: 'nearest' });
 }
-let waiting = 0;
-async function waitForPc(id, key) {
-  const mine = ++waiting;
-  for (let i = 0; i < 100 && mine === waiting; i++) {
-    try { drawQr(key, await api('/api/me/credentials/' + encodeURIComponent(id) + '/pairing', 'POST')); return; }
-    catch (e) { await new Promise((r) => setTimeout(r, 3000)); }
-  }
+async function reveal(c) {
+  try { drawQr((await api('/api/me/credentials/' + encodeURIComponent(c.id) + '/reveal', 'POST')).key); show('#cerr'); }
+  catch (e) { show('#cerr', e.message); }
 }
 $('#newform').addEventListener('submit', async (ev) => {
   ev.preventDefault(); show('#cerr');
   try {
     const r = await api('/api/me/credentials', 'POST', { name: $('#newname').value.trim() });
-    $('#keyval').textContent = r.key;
-    drawQr(r.key, null); waitForPc(r.id, r.key); $('#newkey').classList.remove('hidden'); $('#newname').value = ''; load();
+    drawQr(r.key); $('#newkey').classList.remove('hidden'); $('#newname').value = ''; load();
   } catch (e) { show('#cerr', e.message); }
 });
 $('#copy').addEventListener('click', async () => {

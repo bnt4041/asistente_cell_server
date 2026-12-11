@@ -130,27 +130,6 @@ async def health():
     return {"ok": True, "pcs": len(pcs)}
 
 
-_TOKEN_RE = re.compile(r"^[A-Za-z0-9_\-]{8,256}$")
-_NAME_RE = re.compile(r"^[A-Za-z0-9.\-]{1,253}$")
-
-
-def register(cred_id: str, text: str) -> None:
-    """El PC entrega sus datos de vinculación (token, nombre, id, puerto) para generar el QR de la zona personal."""
-    try:
-        m = json.loads(text)
-        if m.get("t") != "register":
-            return
-        token, name, sid, port = m.get("token"), m.get("name", ""), m.get("id", ""), m.get("port")
-        if not isinstance(token, str) or not _TOKEN_RE.match(token) or not isinstance(port, int) or not 1 <= port <= 65535:
-            return
-        name = name if isinstance(name, str) and _NAME_RE.match(name) else ""
-        sid = sid if isinstance(sid, str) and re.match(r"^[A-Za-z0-9]{4,64}$", sid) else ""
-        db.x("UPDATE credentials SET pc_token=?, pc_name=?, pc_id=?, pc_port=? WHERE id=?",
-             (token, name, sid, str(port), cred_id))
-    except ValueError:
-        return
-
-
 @router.websocket("/pc")
 async def pc_control(ws: WebSocket):
     cred, why = check(ws.headers, ws.client)
@@ -170,8 +149,6 @@ async def pc_control(ws: WebSocket):
             m = await ws.receive()
             if m["type"] == "websocket.disconnect":
                 break
-            if m.get("text") and cred["user_id"] is not None and len(m["text"]) < 2048:
-                register(k, m["text"])
     except (WebSocketDisconnect, RuntimeError):
         pass
     finally:
