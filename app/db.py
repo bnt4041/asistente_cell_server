@@ -45,6 +45,28 @@ CREATE TABLE IF NOT EXISTS downloads(
   kind TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY(kind, day)
 );
+CREATE TABLE IF NOT EXISTS store_apps(
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL, downloads INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS store_versions(
+  app_id TEXT NOT NULL REFERENCES store_apps(id) ON DELETE CASCADE,
+  version TEXT NOT NULL, name TEXT NOT NULL, description TEXT NOT NULL DEFAULT '',
+  author TEXT NOT NULL DEFAULT '', icon TEXT NOT NULL DEFAULT '', homepage TEXT NOT NULL DEFAULT '',
+  permissions TEXT NOT NULL DEFAULT '[]', network TEXT NOT NULL DEFAULT '[]',
+  level TEXT NOT NULL DEFAULT 'safe', issues TEXT NOT NULL DEFAULT '[]',
+  sha256 TEXT NOT NULL, size INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending', note TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL, reviewed_at INTEGER,
+  PRIMARY KEY(app_id, version)
+);
+CREATE TABLE IF NOT EXISTS store_reports(
+  app_id TEXT NOT NULL REFERENCES store_apps(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  reason TEXT NOT NULL, created_at INTEGER NOT NULL,
+  PRIMARY KEY(app_id, user_id)
+);
 """
 
 _conn_path: Path | None = None

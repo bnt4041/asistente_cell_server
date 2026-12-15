@@ -17,6 +17,7 @@ BASE_URL = env("BASE_URL", "https://dash.pirueta.online").rstrip("/")
 DATA_DIR = Path(env("DATA_DIR", "/data"))
 DB_PATH = DATA_DIR / "dash.db"
 SECRET_FILE = DATA_DIR / "secret.key"       # clave de cifrado de las claves de las cuentas (se crea sola)
+STORE_DIR = DATA_DIR / "store"           # paquetes de la tienda de APPs
 KEYS_FILE = DATA_DIR / "keys.txt"          # claves autónomas (modo fase 0), una por línea
 
 GITHUB_CLIENT_ID = env("GITHUB_CLIENT_ID")
@@ -34,6 +35,10 @@ REPO_APK = env("REPO_APK") or REPO_DESKTOP
 # Límites de uso
 DAILY_BYTES_QUOTA = env_int("DAILY_BYTES_QUOTA", 2 * 1024**3)   # por cuenta y día (UTC)
 MAX_CREDENTIALS = env_int("MAX_CREDENTIALS", 5)
+
+# Tienda de APPs de la comunidad
+STORE_MAX_APPS = env_int("STORE_MAX_APPS", 10)               # APPs por cuenta
+STORE_UPLOADS_PER_DAY = env_int("STORE_UPLOADS_PER_DAY", 10)  # subidas por cuenta y día
 
 # Datos del responsable (textos legales)
 LEGAL_NAME = env("LEGAL_NAME")

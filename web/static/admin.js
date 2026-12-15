@@ -23,4 +23,40 @@ async function load() {
         onclick: () => confirm(x.banned ? '¿Desbloquear?' : '¿Bloquear esta cuenta y cortar sus conexiones?') && save({ banned: !x.banned }) }, x.banned ? 'Desbloquear' : 'Bloquear'))));
   }
 }
+
+const sErr = (m) => { const e = $('#serr'); e.textContent = m || ''; e.classList.toggle('hidden', !m); };
+async function loadStore() {
+  let d;
+  try { d = await api('/api/admin/store'); } catch (e) { return; }
+  const pend = $('#pending'); pend.replaceChildren();
+  if (!d.pending.length) pend.append(el('p', { class: 'muted' }, 'No hay nada pendiente.'));
+  for (const v of d.pending) {
+    const note = el('input', { type: 'text', maxlength: 300, placeholder: 'Nota para quien la publicó (opcional)', 'aria-label': 'Nota', style: 'min-width:240px' });
+    const code = el('div', {});
+    const act = async (approve) => { try { sErr(); await api(`/api/admin/store/${v.id}/${v.version}/review`, 'POST', { approve, note: note.value }); loadStore(); } catch (e) { sErr(e.message); } };
+    pend.append(el('article', { class: 'card', style: 'margin-bottom:12px' },
+      el('strong', {}, `${v.name} (${v.id}) ${v.version}`), ' ', el('span', { class: 'pill ' + (v.level === 'safe' ? 'ok' : 'bad') }, v.level === 'safe' ? 'solo SDK' : 'avanzado'),
+      el('p', { class: 'muted small-t' }, `Editor: ${v.publisher} · ${fmtDate(v.created_at)} · ${fmtBytes(v.size)}`),
+      el('p', {}, v.description),
+      el('p', { class: 'small-t' }, 'Permisos: ' + (v.permissions.map((p) => p.id).join(', ') || 'ninguno') + (v.network.length ? ' · red: ' + v.network.join(', ') : '')),
+      v.issues.length ? el('ul', { class: 'small-t' }, v.issues.map((i) => el('li', {}, i))) : null,
+      el('div', { class: 'row' }, el('button', { class: 'btn ghost small', type: 'button', onclick: async () => {
+        if (code.childNodes.length) return code.replaceChildren();
+        const { sources } = await api(`/api/admin/store/${v.id}/${v.version}/source`);
+        code.replaceChildren(...Object.entries(sources).map(([n, s]) => el('details', { open: n.endsWith('.py') ? '' : false }, el('summary', {}, n), el('pre', { style: 'overflow:auto;max-height:420px;font-size:.8rem' }, s))));
+      } }, 'Ver código'), note,
+        el('button', { class: 'btn small', type: 'button', onclick: () => act(true) }, 'Aprobar'),
+        el('button', { class: 'btn danger small', type: 'button', onclick: () => act(false) }, 'Rechazar')),
+      code));
+  }
+  const pub = $('#published'); pub.replaceChildren();
+  for (const a of d.published) pub.append(el('tr', {}, el('td', {}, a.name, ' ', el('code', {}, a.id)), el('td', {}, a.version), el('td', {}, a.publisher), el('td', {}, a.downloads),
+    el('td', {}, el('button', { class: 'btn danger small', type: 'button', onclick: async () => {
+      if (!confirm(`¿Retirar «${a.id}» de la tienda? Se borran todas sus versiones.`)) return;
+      try { await api('/api/admin/store/' + a.id, 'DELETE'); loadStore(); } catch (e) { sErr(e.message); } } }, 'Retirar'))));
+  const rep = $('#reports'); rep.replaceChildren();
+  if (!d.reports.length) rep.append(el('tr', {}, el('td', { colspan: 3, class: 'muted' }, 'Sin avisos.')));
+  for (const r of d.reports) rep.append(el('tr', {}, el('td', {}, r.app_id), el('td', {}, r.reason), el('td', {}, r.who + ' · ' + fmtDate(r.created_at))));
+}
+loadStore();
 load();

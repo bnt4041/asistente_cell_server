@@ -13,6 +13,7 @@ router = APIRouter()
 PAGES = {  # ruta -> (fichero, título, script)
     "/": ("home", "Tu PC, en tu bolsillo", "home"),
     "/descargas": ("descargas", "Descargas", "descargas"),
+    "/apps": ("apps", "APPs de la comunidad", "apps"),
     "/acceso": ("acceso", "Acceder", "acceso"),
     "/cuenta": ("cuenta", "Mi cuenta", "cuenta"),
     "/admin": ("admin", "Administración", "admin"),
@@ -31,6 +32,7 @@ def vars_() -> dict:
         "DOMAIN": html.escape(config.BASE_URL.split("://", 1)[-1]),
         "QUOTA_GB": f"{config.DAILY_BYTES_QUOTA / 1024**3:g}",
         "MAX_CREDENTIALS": str(config.MAX_CREDENTIALS),
+        "STORE_MAX_APPS": str(config.STORE_MAX_APPS),
     }
 
 

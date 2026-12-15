@@ -4,7 +4,7 @@ import time
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from . import config, creds, db, relay, usage
+from . import config, creds, db, relay, store, usage
 from .auth import admin_user, csrf, current_user
 
 router = APIRouter(prefix="/api")
@@ -87,6 +87,7 @@ async def delete_account(u=Depends(current_user)):
     usage.flush()
     for cid in ids:
         db.x("DELETE FROM usage_daily WHERE cred_id=?", (cid,))
+    store.purge_user(u["id"])
     db.x("DELETE FROM users WHERE id=?", (u["id"],))     # cascada: identidades, sesiones, claves
     return {"ok": True}
 

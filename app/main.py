@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from . import api, auth, config, db, downloads, pages, relay, usage
+from . import api, auth, config, db, downloads, pages, relay, store, usage
 
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; connect-src 'self'; "
        "img-src 'self' data: https://avatars.githubusercontent.com https://lh3.googleusercontent.com; "
@@ -49,5 +49,6 @@ app.include_router(relay.router)
 app.include_router(auth.router)
 app.include_router(api.router)
 app.include_router(downloads.router)
+app.include_router(store.router)
 app.include_router(pages.router)
 app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent.parent / "web" / "static"), name="static")

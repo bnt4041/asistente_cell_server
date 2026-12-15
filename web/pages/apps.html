@@ -1,0 +1,25 @@
+<div class="wrap page">
+  <h1>APPs de la comunidad</h1>
+  <p class="muted narrow">Pequeñas aplicaciones para el launcher del móvil que se ejecutan en tu PC con el asistente: cronómetros, avisos, integraciones… Las crea y las publica la comunidad; cada versión la revisa una persona antes de aparecer aquí. Se instalan desde la pestaña <em>APPs → Catálogo</em> del panel del asistente, donde vuelves a ver permisos y código antes de confirmar.</p>
+  <div class="notice"><strong>Una APP es código que se ejecuta en tu PC.</strong> La revisión reduce el riesgo, no lo elimina: instala solo lo que entiendas y confíes. Consulta el <a href="/aviso-legal">aviso legal</a>.</div>
+
+  <div class="row" style="margin:20px 0 14px"><input type="search" id="q" maxlength="60" placeholder="Buscar APPs…" aria-label="Buscar APPs" style="max-width:340px"></div>
+  <p id="amsg" class="muted" role="status"></p>
+  <div class="grid" id="list"></div>
+
+  <section class="card hidden" id="detail" style="margin-top:24px" aria-live="polite"></section>
+
+  <section class="card" id="publicar" style="margin-top:32px">
+    <h2>Publica la tuya</h2>
+    <p class="muted">Una APP es una carpeta con <code>app.json</code> (quién es y qué permisos pide) y un <code>main.py</code>. Comprímela en un <code>.zip</code> (máx. 5 MB; solo <code>.py</code>, <code>.json</code>, <code>.md</code>, <code>.txt</code> e imágenes) y súbela. Guía completa: <a href="https://github.com/bnt4041/asistente_incell/blob/main/docs/APPS.md">docs/APPS.md</a>. Para actualizarla, sube el mismo <code>id</code> con una versión mayor. Hasta {{STORE_MAX_APPS}} APPs por cuenta.</p>
+    <div id="pub-login" class="hidden"><a class="btn" href="/acceso">Accede para publicar</a></div>
+    <div id="pub-form" class="hidden">
+      <div class="row"><input type="file" id="zip" accept=".zip,application/zip" aria-label="Fichero .zip de la APP"><button class="btn small" id="send" type="button">Subir para revisión</button></div>
+      <p class="muted small-t">Al publicar aceptas que el código se distribuya bajo la licencia que indiques en tu APP, que tu nombre público de Dash aparezca como editor y que tu APP pueda ser retirada si incumple las normas (<a href="/aviso-legal">aviso legal</a>).</p>
+      <p id="perr" class="err hidden" role="alert"></p>
+      <p id="pok" class="muted hidden" role="status"></p>
+      <h3 style="margin-top:18px">Tus APPs</h3>
+      <div class="tablewrap"><table><thead><tr><th>APP</th><th>Versión</th><th>Estado</th><th></th></tr></thead><tbody id="mine"></tbody></table></div>
+    </div>
+  </section>
+</div>
