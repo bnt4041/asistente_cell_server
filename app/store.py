@@ -36,7 +36,7 @@ ID_RE = re.compile(r"^[a-z][a-z0-9_-]{2,29}$")
 VERSION_RE = re.compile(r"^\d{1,4}(\.\d{1,4}){0,3}([-+][0-9A-Za-z.-]{1,20})?$")
 ENTRY_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]{0,60}\.py$")
 HOST_RE = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
-RESERVED = frozenset({"translator", "office", "teams", "asistente", "dash", "launcher", "settings", "system"})
+RESERVED = frozenset({"translator", "traductor", "office", "teams", "asistente", "dash", "launcher", "settings", "system"})
 SETTING_TYPES = ("select", "text", "number", "bool", "ai_model")
 
 # Mismos permisos que entiende el asistente (appsys/manifest.py)

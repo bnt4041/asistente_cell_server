@@ -65,7 +65,7 @@ def test_rules():
         assert bad(b"no es un zip").status_code == 422
         assert bad(make_zip(extra={"x.exe": "MZ"})).status_code == 422                  # ejecutable
         assert bad(make_zip(extra={"../x.py": "1"})).status_code == 422                 # ruta peligrosa
-        assert bad(make_zip(app_id="translator")).status_code == 422                    # reservado
+        assert bad(make_zip(app_id="traductor")).status_code == 422                    # reservado
         assert bad(make_zip(main="def (:")).status_code == 422                          # sintaxis
         assert bad(make_zip(manifest={"permissions": ["root"]})).status_code == 422
         assert bad(make_zip(manifest={"permissions": ["network"]})).status_code == 422  # network sin dominios
