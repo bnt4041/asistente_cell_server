@@ -20,6 +20,14 @@ async function loadList() {
   $('#list').replaceChildren(...apps.map(card));
 }
 
+async function loadBuiltin() {
+  const { apps } = await api('/api/store/builtin');
+  $('#builtin').replaceChildren(...apps.map((a) => el('article', { class: 'card app-card' },
+    el('div', { class: 'row' }, el('span', { class: 'app-icon', 'aria-hidden': 'true' }, a.icon), el('h3', { style: 'margin:0' }, a.name)),
+    el('p', { class: 'muted' }, a.description),
+    el('p', { class: 'muted small-t' }, 'Pide: ' + a.permissions.join(' · ')))));
+}
+
 async function openDetail(id) {
   const d = await api('/api/store/apps/' + encodeURIComponent(id));
   const box = $('#detail'); box.classList.remove('hidden');
@@ -81,6 +89,7 @@ $('#send').addEventListener('click', async () => {
 let timer; $('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(loadList, 250); });
 (async () => {
   try { me = await api('/api/me'); $('#pub-form').classList.remove('hidden'); loadMine(); } catch (_) { $('#pub-login').classList.remove('hidden'); }
+  loadBuiltin().catch(() => {});
   await loadList();
   const id = new URLSearchParams(location.search).get('id'); if (id) openDetail(id).catch(() => {});
 })();

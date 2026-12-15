@@ -324,6 +324,22 @@ async def download(app_id: str, version: str):
     return FileResponse(path, media_type="application/zip", filename=f"{app_id}-{version}.zip")
 
 
+# APPs que ya trae el asistente de serie (no se descargan: solo se muestran para que se sepa que existen)
+BUILTIN = [
+    {"id": "traductor", "name": "Traductor", "icon": "🌐",
+     "description": "Traduce en directo lo que suena en el PC, el micrófono del PC o el del móvil. La voz se reconoce en tu PC con Whisper y solo el texto se traduce con la IA que elijas (nube o modelo local).",
+     "permissions": ["audio.pc", "audio.mic", "audio.phone", "stt", "ai"]},
+    {"id": "office", "name": "Office y Teams", "icon": "🗓",
+     "description": "Correos sin leer y reuniones de Outlook en el móvil, y control de tu reunión de Teams (micro, cámara, mano, colgar).",
+     "permissions": ["office", "teams", "teams.chat"]},
+]
+
+
+@router.get("/api/store/builtin")
+async def builtin():
+    return {"apps": [{**b, "permissions": [PERMISSIONS[p] for p in b["permissions"]]} for b in BUILTIN]}
+
+
 @router.get("/api/store/apps")
 async def list_apps(q: str = ""):
     apps = latest_approved()
